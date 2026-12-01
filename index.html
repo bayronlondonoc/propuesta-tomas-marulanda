@@ -221,6 +221,60 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb-thumbs img{width:100%;height:100%;object-fit:cover}
 @media (max-width:600px){.lb-nav{top:auto;bottom:8px;transform:none}.lb-stage{padding-bottom:64px}}
 
+/* ---------- Intro: ráfaga en el visor (≈10 s) ---------- */
+.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--cream);overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgb(165 135 90 / .10),transparent 70%);pointer-events:none}
+.in-strip{position:absolute;left:0;display:flex;gap:10px;width:max-content;opacity:0;transition:opacity 1.2s ease}
+.in-strip img{height:clamp(54px,9vh,92px);width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px;filter:saturate(.75)}
+.in-strip.s1{top:5vh;animation:inL 26s linear infinite}
+.in-strip.s2{bottom:5vh;animation:inR 26s linear infinite}
+.intro.go .in-strip{opacity:.38}
+.intro.burst .in-strip{animation-duration:9s}
+.intro.final .in-strip{opacity:0}
+@keyframes inL{to{transform:translateX(-50%)}}
+@keyframes inR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.in-stage{position:relative;display:grid;justify-items:center;gap:16px;z-index:1}
+.in-frame{position:relative;width:min(64vw,760px,calc(58vh * 1.5));aspect-ratio:3/2;transition:transform 1.4s cubic-bezier(.76,0,.24,1)}
+.in-win{position:absolute;inset:14px;overflow:hidden;border-radius:2px;background:var(--cream-2);clip-path:inset(50% 0 50% 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1)}
+.intro.go .in-win{clip-path:inset(0 0 0 0)}
+.in-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in-win img.focus{animation:inFocus .5s cubic-bezier(.16,1,.3,1)}
+.intro.fast .in-win img.focus{animation-duration:.16s}
+@keyframes inFocus{from{filter:blur(7px);transform:scale(1.06)}to{filter:none;transform:none}}
+.in-flash{position:absolute;inset:14px;background:#fff;opacity:0;pointer-events:none}
+.in-flash.on{animation:inFlash .32s ease-out}
+@keyframes inFlash{0%{opacity:.6}100%{opacity:0}}
+.in-c{position:absolute;width:30px;height:30px;border-color:var(--brass-ink);border-style:solid;border-width:0;transition:all 1s cubic-bezier(.76,0,.24,1)}
+.in-c.tl{top:24%;left:24%;border-top-width:1.5px;border-left-width:1.5px}
+.in-c.tr{top:24%;right:24%;border-top-width:1.5px;border-right-width:1.5px}
+.in-c.bl{bottom:24%;left:24%;border-bottom-width:1.5px;border-left-width:1.5px}
+.in-c.br{bottom:24%;right:24%;border-bottom-width:1.5px;border-right-width:1.5px}
+.intro.go .in-c.tl,.intro.go .in-c.tr{top:0}.intro.go .in-c.bl,.intro.go .in-c.br{bottom:0}
+.intro.go .in-c.tl,.intro.go .in-c.bl{left:0}.intro.go .in-c.tr,.intro.go .in-c.br{right:0}
+.in-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border:1px solid rgb(255 255 255 / .9);border-radius:50%;box-shadow:0 0 0 1px rgb(0 0 0 / .08);z-index:2;opacity:0;transition:opacity .6s}
+.intro.go .in-dot{opacity:1}
+.intro.final .in-dot,.intro.final .in-c{opacity:0}
+.in-rec{position:absolute;top:24px;left:26px;z-index:2;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.26em;color:#fff;text-shadow:0 1px 6px rgb(0 0 0 / .5);opacity:0;transition:opacity .5s}
+.in-rec i{width:7px;height:7px;border-radius:50%;background:#E0565B;animation:inBlink 1s steps(2) infinite}
+@keyframes inBlink{50%{opacity:0}}
+.intro.burst .in-rec{opacity:1}
+.intro.final .in-rec{opacity:0}
+.in-meta{display:flex;justify-content:space-between;gap:24px;width:100%;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-mute);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .8s}
+.in-meta b{font-weight:400;color:var(--brass-ink)}
+.intro.go .in-meta{opacity:1}
+.intro.final .in-meta{opacity:0}
+.in-name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:3}
+.in-name p{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,8vw,7rem);line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 40px rgb(0 0 0 / .35);opacity:0;transform:translateY(30px);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
+.in-name p em{font-style:italic}
+.in-name small{display:block;margin-top:18px;font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity 1s .4s;text-shadow:0 1px 10px rgb(0 0 0 / .4)}
+.intro.title .in-name p{opacity:1;transform:none}
+.intro.title .in-name small{opacity:.92}
+.in-skip{position:absolute;right:var(--gutter);bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgb(250 247 242 / .8);color:var(--ink-soft)}
+.in-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--brass);transform-origin:left;transform:scaleX(0);z-index:4}
+.intro.go .in-bar{transform:scaleX(1);transition:transform 9.4s linear}
+@media (max-width:600px){.in-frame{width:82vw;aspect-ratio:4/5;max-height:62vh}.in-meta{width:82vw;font-size:9.5px;letter-spacing:.18em;white-space:nowrap}.in-meta #in-exp{display:none}.in-strip img{height:64px}}
+
 /* ---------- Movimiento ---------- */
 html.js [data-rv]{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -243,6 +297,24 @@ html.js [data-rv].in{opacity:1;transform:none}
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></symbol>
 </svg>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="in-strip s1" id="in-s1"></div>
+  <div class="in-strip s2" id="in-s2"></div>
+  <div class="in-stage">
+    <div class="in-frame" id="in-frame">
+      <div class="in-win" id="in-win"></div>
+      <div class="in-flash" id="in-flash"></div>
+      <span class="in-c tl"></span><span class="in-c tr"></span><span class="in-c bl"></span><span class="in-c br"></span>
+      <span class="in-dot"></span>
+      <span class="in-rec"><i></i>RÁFAGA</span>
+    </div>
+    <div class="in-meta"><span>Bayron Londoño · <b>Fotografía</b></span><span id="in-exp">f/8 · 1/125 · ISO 100</span><span>Toma <b id="in-n">000</b></span></div>
+  </div>
+  <div class="in-name"><p>Trece <em>apartamentos</em></p><small>Propuesta para Tomás Marulanda</small></div>
+  <button class="in-skip" type="button" id="in-skip" tabindex="0">Saltar intro</button>
+  <span class="in-bar"></span>
+</div>
 
 <header class="nav">
   <a class="brand" href="#inicio"><svg class="ic brand-mark" aria-hidden="true"><use href="#i-vf"/></svg><span class="brand-name">Bayron Londoño</span><span class="brand-sub">Propuesta · Tomás Marulanda</span></a>
@@ -393,6 +465,88 @@ html.js [data-rv].in{opacity:1;transform:none}
 </div>
 
 <script>
+/* Intro: ráfaga de fotos en el visor, ≈10 s */
+(function(){
+  'use strict';
+  var intro = document.getElementById('intro');
+  function done(){ document.dispatchEvent(new Event('introdone')); }
+  if (!intro) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ intro.remove(); window.__introDone = true; return; }
+  var root = document.documentElement;
+  root.style.overflow = 'hidden';
+  var A = {p1:['02','05','03','08','20','06','11','14','15','18'],p2:['01','03','05','02','06','07','11','15'],p3:['04','01','06','13','05'],p4:['01','06','02'],p5:['03','06','02','04','15','08','18']};
+  var list = [];
+  Object.keys(A).forEach(function(k){ A[k].forEach(function(n){ list.push('assets/img/' + k + '-' + n + '-sm.webp'); }); });
+  /* Mezcla estable para que la ráfaga salte entre proyectos */
+  list.sort(function(a, b){ return (a.charCodeAt(12) * 7 + a.charCodeAt(15)) % 11 - (b.charCodeAt(12) * 7 + b.charCodeAt(15)) % 11; });
+  var loaded = [];
+  list.forEach(function(src){ var im = new Image(); im.onload = function(){ loaded.push(src); }; im.src = src; });
+  var finalSrc = 'assets/img/hero-402.webp', fin = new Image(); fin.src = finalSrc;
+
+  var s1 = document.getElementById('in-s1'), s2 = document.getElementById('in-s2');
+  [s1, s2].forEach(function(row, r){
+    var half = list.slice(r * 10, r * 10 + 12);
+    half.concat(half).forEach(function(src){ var im = document.createElement('img'); im.src = src; im.alt = ''; row.appendChild(im); });
+  });
+
+  var win = document.getElementById('in-win'), flash = document.getElementById('in-flash'), nEl = document.getElementById('in-n'), exp = document.getElementById('in-exp');
+  var F = ['f/5.6','f/8','f/8','f/11'], S = ['1/60','1/125','1/160','1/250'], I = ['ISO 100','ISO 200','ISO 400'];
+  var timers = [], count = 0, ended = false;
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function shot(src, withFlash){
+    var im = document.createElement('img');
+    im.src = src; im.alt = ''; im.className = 'focus';
+    win.appendChild(im);
+    while (win.children.length > 2) win.removeChild(win.firstChild);
+    count++;
+    nEl.textContent = String(count).padStart(3, '0');
+    exp.textContent = F[count % 4] + ' · ' + S[(count * 3) % 4] + ' · ' + I[count % 3];
+    if (withFlash){ flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); }
+  }
+  function finish(){
+    if (ended) return;
+    ended = true;
+    timers.forEach(clearTimeout);
+    intro.classList.add('out');
+    root.style.overflow = '';
+    window.__introDone = true;
+    done();
+    setTimeout(function(){ intro.remove(); }, 1150);
+  }
+  document.getElementById('in-skip').addEventListener('click', finish);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ended) finish(); });
+
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ intro.classList.add('go'); }); });
+
+  /* Ráfaga: arranca lenta (clic a clic) y acelera hasta casi un video */
+  var t = 1100, gap = 560, i = 0;
+  at(t - 50, function(){ intro.classList.add('burst'); });
+  while (t < 7000){
+    (function(k, g){
+      at(t, function(){
+        var pool = loaded.length ? loaded : list;
+        if (g < 150) intro.classList.add('fast');
+        shot(pool[k % pool.length], g >= 300);
+      });
+    })(i, gap);
+    t += gap; i++;
+    gap = Math.max(62, gap * 0.84);
+  }
+  /* Última toma: la sala del 402, el visor se abre a pantalla completa */
+  at(7150, function(){
+    intro.classList.remove('fast');
+    shot(finalSrc, true);
+    intro.classList.add('final');
+    var fr = document.getElementById('in-frame'), r = fr.getBoundingClientRect();
+    var sc = Math.max(innerWidth / (r.width - 28), innerHeight / (r.height - 28)) * 1.02;
+    var dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight / 2 - (r.top + r.height / 2);
+    fr.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+  });
+  at(7900, function(){ intro.classList.add('title'); });
+  at(9350, finish);
+})();
+</script>
+<script>
 (function(){
   'use strict';
   var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -519,7 +673,8 @@ html.js [data-rv].in{opacity:1;transform:none}
 
   /* Revelado y menú activo */
   var hero = $('.hero');
-  requestAnimationFrame(function(){ hero.classList.add('in'); });
+  if (window.__introDone || !document.getElementById('intro')) requestAnimationFrame(function(){ hero.classList.add('in'); });
+  else document.addEventListener('introdone', function(){ hero.classList.add('in'); });
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('in'); } });
